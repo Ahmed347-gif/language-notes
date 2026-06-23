@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Language Notes - تطبيق احترافي لتتبع مفردات وجمل تعلم اللغات">
+  <meta name="theme-color" content="#6366f1">
+  <title>Language Notes | ملاحظات اللغة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true"></div>
+
+  <!-- شريط التنقل -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo" data-nav="home">
+        <span class="logo__mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 7h8M8 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__name">Language Notes</span>
+          <span class="logo__tagline">متتبع المفردات</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="#home" class="nav__link active" data-nav="home">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" stroke="currentColor" stroke-width="1.8"/></svg>
+          الرئيسية
+        </a>
+        <a href="#languages" class="nav__link" data-nav="languages">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18" stroke="currentColor" stroke-width="1.8"/></svg>
+          اللغات
+        </a>
+        <a href="#vocabulary" class="nav__link" data-nav="vocabulary">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          المفردات
+        </a>
+        <a href="#sentences" class="nav__link" data-nav="sentences">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H8l-4 4V5a2 2 0 012-2h13a2 2 0 012 2v10z" stroke="currentColor" stroke-width="1.8"/></svg>
+          الجمل
+        </a>
+        <a href="#flashcards" class="nav__link" data-nav="flashcards">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          البطاقات
+        </a>
+        <a href="#settings" class="nav__link" data-nav="settings">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          الإعدادات
+        </a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 14.5A8.5 8.5 0 1112.5 3a6.5 6.5 0 008.5 11.5z" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- الصفحة الرئيسية -->
+    <section id="home" class="section section--active">
+      <div class="container">
+        <div class="hero">
+          <div class="hero__badge">تعلّم بذكاء · احفظ محلياً</div>
+          <h1 class="hero__title">مرحباً بك في <span>Language Notes</span></h1>
+          <p class="hero__subtitle">منصة احترافية لتنظيم مفرداتك وجملك، مع مراجعة تفاعلية وتتبع تقدّمك في كل لغة.</p>
+          <div class="hero__actions">
+            <button class="btn btn--primary" data-quick-nav="vocabulary">+ إضافة كلمة</button>
+            <button class="btn btn--outline" data-quick-nav="flashcards">بدء المراجعة</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-card--primary">
+            <div class="stat-card__top">
+              <span class="stat-card__label">إجمالي الكلمات</span>
+              <span class="stat-card__icon-wrap stat-card__icon-wrap--indigo">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <span class="stat-card__value" id="statWords">0</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-card__label">إجمالي الجمل</span>
+              <span class="stat-card__icon-wrap stat-card__icon-wrap--cyan">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H8l-4 4V5a2 2 0 012-2h13a2 2 0 012 2v10z" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+            </div>
+            <span class="stat-card__value" id="statSentences">0</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-card__label">اللغات</span>
+              <span class="stat-card__icon-wrap stat-card__icon-wrap--green">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+            </div>
+            <span class="stat-card__value" id="statLanguages">0</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-card__label">كلمات متقنة</span>
+              <span class="stat-card__icon-wrap stat-card__icon-wrap--amber">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7l3-7z" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+            </div>
+            <span class="stat-card__value" id="statMastered">0</span>
+          </div>
+        </div>
+
+        <div class="dashboard-layout">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">التقدّم حسب اللغة</h2>
+            </div>
+            <div class="card__body" id="languageProgress">
+              <p class="empty-state empty-state--compact">أضف لغات وكلمات لعرض التقدّم</p>
+            </div>
+          </div>
+
+          <div class="card card--accent">
+            <div class="card__header">
+              <h2 class="card__title">سلسلة المراجعة</h2>
+            </div>
+            <div class="card__body streak-panel">
+              <div class="streak-panel__number" id="streakCount">0</div>
+              <p class="streak-panel__label">يوم متتالي</p>
+              <p class="streak-panel__hint" id="streakHint">راجع بطاقة واحدة اليوم لبدء سلسلتك</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">آخر الكلمات</h2>
+              <button class="btn btn--ghost btn--sm" data-quick-nav="vocabulary">عرض الكل</button>
+            </div>
+            <div class="card__body">
+              <ul class="recent-list" id="recentWords"></ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">آخر الجمل</h2>
+              <button class="btn btn--ghost btn--sm" data-quick-nav="sentences">عرض الكل</button>
+            </div>
+            <div class="card__body">
+              <ul class="recent-list" id="recentSentences"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- اللغات -->
+    <section id="languages" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header__title">إدارة اللغات</h2>
+          <p class="section-header__desc">أنشئ لغاتك وخصّص لون كل لغة لتسهيل التمييز</p>
+        </div>
+
+        <div class="card">
+          <div class="card__body">
+            <form id="languageForm" class="form form--inline">
+              <div class="form-group form-group--grow">
+                <label for="languageName" class="form-label">اسم اللغة</label>
+                <input type="text" id="languageName" class="form-input" placeholder="English, Spanish, German..." required autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label for="languageColor" class="form-label">اللون</label>
+                <input type="color" id="languageColor" class="form-color" value="#6366f1" title="اختر لون اللغة">
+              </div>
+              <button type="submit" class="btn btn--primary">إضافة لغة</button>
+            </form>
+            <div class="quick-tags" id="languagePresets">
+              <span class="quick-tags__label">اقتراحات:</span>
+              <button type="button" class="chip" data-preset="English">English</button>
+              <button type="button" class="chip" data-preset="Spanish">Spanish</button>
+              <button type="button" class="chip" data-preset="German">German</button>
+              <button type="button" class="chip" data-preset="French">French</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">اللغات المحفوظة</h3>
+            <span class="badge" id="languageCount">0</span>
+          </div>
+          <div class="card__body">
+            <div class="language-grid" id="languageList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المفردات -->
+    <section id="vocabulary" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header__title">المفردات</h2>
+          <p class="section-header__desc">أضف كلمات مع معانيها، حالة التعلّم، وملاحظات اختيارية</p>
+        </div>
+
+        <div class="card">
+          <div class="card__body">
+            <form id="wordForm" class="form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="wordLanguage" class="form-label">اللغة</label>
+                  <select id="wordLanguage" class="form-select" required><option value="">اختر اللغة</option></select>
+                </div>
+                <div class="form-group">
+                  <label for="wordText" class="form-label">الكلمة</label>
+                  <input type="text" id="wordText" class="form-input" placeholder="أدخل الكلمة" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label for="wordMeaning" class="form-label">المعنى</label>
+                  <input type="text" id="wordMeaning" class="form-input" placeholder="أدخل المعنى" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label for="wordStatus" class="form-label">الحالة</label>
+                  <select id="wordStatus" class="form-select">
+                    <option value="new">جديدة</option>
+                    <option value="learning" selected>قيد التعلّم</option>
+                    <option value="mastered">متقنة</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="wordNote" class="form-label">ملاحظة <span class="form-label__optional">(اختياري)</span></label>
+                <input type="text" id="wordNote" class="form-input" placeholder="مثال: اسم فعل، سياق الاستخدام..." autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn--primary">إضافة كلمة</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header card__header--toolbar">
+            <h3 class="card__title">جميع الكلمات <span class="badge badge--muted" id="wordsCount">0</span></h3>
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="search-box__icon" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="search" id="wordSearch" class="search-box__input" placeholder="ابحث..." autocomplete="off">
+              </div>
+              <select id="wordFilterLang" class="form-select form-select--sm"><option value="">كل اللغات</option></select>
+              <select id="wordFilterStatus" class="form-select form-select--sm">
+                <option value="">كل الحالات</option>
+                <option value="new">جديدة</option>
+                <option value="learning">قيد التعلّم</option>
+                <option value="mastered">متقنة</option>
+                <option value="favorite">المفضلة ⭐</option>
+              </select>
+              <select id="wordSort" class="form-select form-select--sm">
+                <option value="newest">الأحدث</option>
+                <option value="oldest">الأقدم</option>
+                <option value="alpha">أ-ي</option>
+              </select>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="items-list" id="wordsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الجمل -->
+    <section id="sentences" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header__title">الجمل</h2>
+          <p class="section-header__desc">احفظ جملاً واقعية مع ترجماتها للمراجعة السريعة</p>
+        </div>
+
+        <div class="card">
+          <div class="card__body">
+            <form id="sentenceForm" class="form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sentenceLanguage" class="form-label">اللغة</label>
+                  <select id="sentenceLanguage" class="form-select" required><option value="">اختر اللغة</option></select>
+                </div>
+                <div class="form-group form-group--grow">
+                  <label for="sentenceText" class="form-label">الجملة</label>
+                  <input type="text" id="sentenceText" class="form-input" placeholder="أدخل الجملة" required autocomplete="off">
+                </div>
+                <div class="form-group form-group--grow">
+                  <label for="sentenceTranslation" class="form-label">الترجمة</label>
+                  <input type="text" id="sentenceTranslation" class="form-input" placeholder="أدخل الترجمة" required autocomplete="off">
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary">إضافة جملة</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header card__header--toolbar">
+            <h3 class="card__title">جميع الجمل <span class="badge badge--muted" id="sentencesCount">0</span></h3>
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="search-box__icon" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="search" id="sentenceSearch" class="search-box__input" placeholder="ابحث..." autocomplete="off">
+              </div>
+              <select id="sentenceFilterLang" class="form-select form-select--sm"><option value="">كل اللغات</option></select>
+              <select id="sentenceSort" class="form-select form-select--sm">
+                <option value="newest">الأحدث</option>
+                <option value="oldest">الأقدم</option>
+              </select>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="items-list" id="sentencesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- البطاقات -->
+    <section id="flashcards" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header__title">مراجعة البطاقات</h2>
+          <p class="section-header__desc">انقر للكشف · استخدم ← → للتنقل · مسافة للقلب</p>
+        </div>
+
+        <div class="flashcard-layout">
+          <div class="card flashcard-sidebar">
+            <div class="card__body">
+              <div class="form-group">
+                <label for="flashcardLanguage" class="form-label">تصفية اللغة</label>
+                <select id="flashcardLanguage" class="form-select"><option value="">جميع اللغات</option></select>
+              </div>
+              <div class="form-group">
+                <label for="flashcardMode" class="form-label">وضع المراجعة</label>
+                <select id="flashcardMode" class="form-select">
+                  <option value="all">كل الكلمات</option>
+                  <option value="learning">قيد التعلّم فقط</option>
+                  <option value="new">الجديدة فقط</option>
+                </select>
+              </div>
+              <div class="session-stats" id="sessionStats">
+                <div class="session-stats__item"><span id="sessionReviewed">0</span><small>مراجع</small></div>
+                <div class="session-stats__item session-stats__item--success"><span id="sessionKnown">0</span><small>أعرفها</small></div>
+                <div class="session-stats__item session-stats__item--danger"><span id="sessionUnknown">0</span><small>أحتاج مراجعة</small></div>
+              </div>
+              <button type="button" id="resetSession" class="btn btn--ghost btn--sm btn--block">إعادة الجلسة</button>
+            </div>
+          </div>
+
+          <div class="flashcard-main">
+            <div class="flashcard-progress">
+              <div class="flashcard-progress__bar" id="flashcardProgressBar"></div>
+            </div>
+
+            <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="انقر لكشف المعنى">
+              <div class="flashcard__inner" id="flashcardInner">
+                <div class="flashcard__face flashcard__face--front">
+                  <span class="flashcard__lang" id="flashcardLang"></span>
+                  <p class="flashcard__text" id="flashcardWord">—</p>
+                  <span class="flashcard__hint">انقر أو اضغط مسافة</span>
+                </div>
+                <div class="flashcard__face flashcard__face--back">
+                  <span class="flashcard__lang" id="flashcardLangBack"></span>
+                  <p class="flashcard__text" id="flashcardMeaning">—</p>
+                  <p class="flashcard__note" id="flashcardNote"></p>
+                  <span class="flashcard__hint">المعنى</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="flashcard-counter" id="flashcardCounter"></p>
+
+            <div class="flashcard-actions">
+              <button type="button" id="prevFlashcard" class="btn btn--outline">→ السابقة</button>
+              <button type="button" id="markUnknown" class="btn btn--danger-soft">أحتاج مراجعة</button>
+              <button type="button" id="markKnown" class="btn btn--success">أعرفها ✓</button>
+              <button type="button" id="nextFlashcard" class="btn btn--primary">التالية ←</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="settings" class="section">
+      <div class="container container--narrow">
+        <div class="section-header">
+          <h2 class="section-header__title">الإعدادات</h2>
+          <p class="section-header__desc">إدارة بياناتك ومظهر التطبيق</p>
+        </div>
+
+        <div class="card">
+          <div class="card__header"><h3 class="card__title">المظهر</h3></div>
+          <div class="card__body settings-row">
+            <div>
+              <p class="settings-row__title">الوضع الليلي</p>
+              <p class="settings-row__desc">تبديل بين المظهر الفاتح والداكن</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="darkModeSetting">
+              <span class="toggle__slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header"><h3 class="card__title">النسخ الاحتياطي</h3></div>
+          <div class="card__body">
+            <p class="settings-info">صدّر جميع بياناتك كملف JSON أو استورد نسخة احتياطية سابقة.</p>
+            <div class="btn-group">
+              <button type="button" id="exportData" class="btn btn--primary">تصدير البيانات</button>
+              <label class="btn btn--outline btn--file">
+                استيراد البيانات
+                <input type="file" id="importData" accept=".json,application/json" hidden>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card--danger-zone">
+          <div class="card__header"><h3 class="card__title">منطقة الخطر</h3></div>
+          <div class="card__body">
+            <p class="settings-info">حذف جميع البيانات نهائياً. لا يمكن التراجع عن هذا الإجراء.</p>
+            <button type="button" id="clearAllData" class="btn btn--danger">حذف كل البيانات</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة التعديل -->
+  <div class="modal" id="editModal" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modalTitle">تعديل</h3>
+        <button class="modal__close" data-close-modal aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة التأكيد -->
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal__overlay" data-close-confirm></div>
+    <div class="modal__content modal__content--sm" role="alertdialog" aria-modal="true">
+      <div class="modal__header">
+        <h3 class="modal__title" id="confirmTitle">تأكيد</h3>
+      </div>
+      <div class="modal__body">
+        <p id="confirmMessage" class="confirm-message"></p>
+        <div class="btn-group btn-group--end">
+          <button type="button" class="btn btn--ghost" data-close-confirm>إلغاء</button>
+          <button type="button" class="btn btn--danger" id="confirmAction">تأكيد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Language Notes &copy; 2026</p>
+      <p class="footer__sub">جميع البيانات محفوظة محلياً · لا خوادم خارجية</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
